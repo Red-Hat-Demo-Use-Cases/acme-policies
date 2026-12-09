@@ -1,0 +1,80 @@
+---
+apiVersion: policy.open-cluster-management.io/v1
+kind: Policy
+metadata:
+  name: policy-desj-branding
+  namespace: openshift-acm-policies
+  annotations:
+    policy.open-cluster-management.io/description: This policy will allow Desjardins logos and a notification bar to be placed on the managed group, ensuring at a glance that the group is currently managed by Desjardins authorities.
+    policy.open-cluster-management.io/categories: Cluster Compliance
+    policy.open-cluster-management.io/standards: DESJ-STD-POLICY
+    policy.open-cluster-management.io/controls: Baseline Configuration
+spec:
+  disabled: false
+  policy-templates:
+
+    - objectDefinition:
+        apiVersion: policy.open-cluster-management.io/v1
+        kind: ConfigurationPolicy
+        metadata:
+          name: apply-console-logo-configmap
+        spec:
+          remediationAction: enforce
+          severity: medium
+          object-templates:
+            - complianceType: musthave
+              objectDefinition:
+                kind: ConfigMap
+                apiVersion: v1
+                metadata:
+                  name: console-custom-logo
+                  namespace: openshift-config
+                binaryData:
+                  desjardins-logo-2: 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
+
+          pruneObjectBehavior: DeleteIfCreated
+
+    - objectDefinition:
+        apiVersion: policy.open-cluster-management.io/v1
+        kind: ConfigurationPolicy
+        metadata:
+          name: apply-console-logo
+        spec:
+          remediationAction: enforce
+          severity: medium
+          object-templates:
+            - complianceType: musthave
+              objectDefinition:
+                apiVersion: operator.openshift.io/v1
+                kind: Console
+                metadata:
+                  name: cluster
+                spec:
+                  customization:
+                    customLogoFile:
+                      key: desjardins-logo-2
+                      name: console-custom-logo
+                    customProductName: Desjardins OpenShift
+
+    - objectDefinition:
+        apiVersion: policy.open-cluster-management.io/v1
+        kind: ConfigurationPolicy
+        metadata:
+          name: apply-console-banner
+        spec:
+          remediationAction: enforce
+          severity: medium
+          object-templates:
+            - complianceType: musthave
+              objectDefinition:
+                apiVersion: console.openshift.io/v1
+                kind: ConsoleNotification
+                metadata:
+                  name: ac-cluster-banner
+                spec:
+                  text: 'Desjardins - {{ fromClusterClaim "name" | upper }} - Managed Cluster'
+                  location: BannerTop
+                  color: '#ffffff'
+                  backgroundColor: '#32874e'
+          pruneObjectBehavior: DeleteIfCreated
+
