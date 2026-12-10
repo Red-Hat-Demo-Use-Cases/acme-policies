@@ -23,6 +23,8 @@ spec:
           name: policy-certificate
         spec:
           namespaceSelector:
+            exclude:
+              - openshift-compliance
             include:
               - "*"
           remediationAction: inform
